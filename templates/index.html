@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediScan AI – Smart Health Screening</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-inner">
+            <div class="brand">
+                <span class="brand-icon">🩺</span>
+                <div>
+                    <h1 class="brand-title">MediScan AI</h1>
+                    <p class="brand-subtitle">Universal Smart Health Screening Platform</p>
+                </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+                <div class="system-badge" id="systemBadge">
+                    <span class="badge-dot" id="badgeDotEl"></span>
+                    <span id="systemStatus">Initializing…</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <!-- Camera Feed -->
+        <section class="camera-section">
+            <h2 class="section-title">Live Camera Feed</h2>
+            <div class="camera-wrapper">
+                <video id="videoFeed" autoplay playsinline muted></video>
+                <canvas id="overlayCanvas"></canvas>
+                <div class="camera-placeholder" id="cameraPlaceholder">
+                    <span>📷</span>
+                    <p>Click <strong>Start Camera</strong> to begin</p>
+                    <small>Camera permission will be requested</small>
+                </div>
+            </div>
+            <div class="camera-controls">
+                <button class="btn btn-primary" id="startBtn" onclick="startCamera()">▶ Start Camera</button>
+                <button class="btn btn-danger hidden" id="stopBtn" onclick="stopCamera()">■ Stop Camera</button>
+                <button class="btn btn-secondary hidden" id="flipBtn" onclick="flipCamera()">🔄 Flip</button>
+            </div>
+        </section>
+
+        <!-- Screening Status -->
+        <aside class="status-panel">
+            <div class="panel-header">
+                <h2>Screening Status</h2>
+            </div>
+            <div class="panel-body">
+
+                <!-- Alert (inside panel) -->
+                <div class="panel-alert hidden" id="alertBanner">
+                    <div class="panel-alert-content">
+                        <span id="alertText">⚠️ Alert</span>
+                        <button onclick="dismissAlert()" class="alert-close">✕</button>
+                    </div>
+                </div>
+
+                <!-- Face Status -->
+                <div class="status-row">
+                    <span class="status-label">Face Status</span>
+                    <div class="status-value" id="faceStatus">
+                        <span id="faceText">Waiting for camera…</span>
+                    </div>
+                </div>
+
+                <!-- Fatigue + EAR -->
+                <div class="status-row two-col">
+                    <div>
+                        <span class="status-label">Fatigue Level</span>
+                        <div class="status-value" id="fatigueStatus">
+                            <span id="fatigueText">—</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="status-label">EAR Score</span>
+                        <div class="status-value">
+                            <span id="earScore">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emotion -->
+                <div class="status-row">
+                    <span class="status-label">Emotion</span>
+                    <div class="status-value" id="emotionStatus">
+                        <span id="emotionText">—</span>
+                    </div>
+                </div>
+
+                <!-- Mask -->
+                <div class="status-row">
+                    <span class="status-label">Mask Status</span>
+                    <div class="status-value" id="maskStatus">
+                        <span id="maskText">—</span>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+    </main>
+
+    <footer class="footer">
+        MediScan AI © 2025 &nbsp;·&nbsp; For screening purposes only &nbsp;·&nbsp; Not a medical diagnosis tool &nbsp;·&nbsp; by hrelta
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
